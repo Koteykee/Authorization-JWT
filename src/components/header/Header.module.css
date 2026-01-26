@@ -1,0 +1,22 @@
+.nav {
+  background-color: rgb(48, 47, 45);
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+}
+
+.wrapper {
+  display: flex;
+}
+
+.nav-item {
+  font-size: 26px;
+  margin: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav-item:hover {
+  text-decoration: underline;
+  text-decoration-color: rgb(240, 226, 147);
+}
