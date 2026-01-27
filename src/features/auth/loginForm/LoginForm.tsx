@@ -1,36 +1,74 @@
+import { useState } from "react";
+import axios from "axios";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { useAuthStore } from "../../../stores/useAuthStore";
+import { loginSchema, type LoginFormData } from "./Login.schema";
 import styles from "./LoginForm.module.css";
 
-export const LoginForm = () => {
+interface LoginFormProps {
+  onSuccess: () => void;
+}
+
+export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
+    mode: "onChange",
+  });
+
+  const { login } = useAuthStore();
+  const [error, setError] = useState<string>("");
+
+  const onLogin = async (data: LoginFormData) => {
+    setError("");
+
+    try {
+      await login(data.username, data.password);
+      onSuccess();
+      // toast.success("Добро пожаловать!");
+    } catch (err: unknown) {
+      if (axios.isAxiosError(err)) {
+        setError(err.response?.data?.error || "Ошибка авторизации");
+      } else {
+        console.log("Неизвестная ошибка:", err);
+        setError("Неизвестная ошибка");
+      }
+    }
+  };
+
   return (
-    <form onSubmit={onLogin}>
+    <form onSubmit={handleSubmit(onLogin)}>
       <label htmlFor="username" className={styles["text"]}>
         Username
       </label>
       <input
-        v-model="username"
-        v-bind="usernameAttrs"
+        {...register("username")}
         id="username"
         type="text"
         className={styles["input"]}
       />
-      <div className={styles["error"]}>{errors.username}</div>
+      {errors.username && (
+        <div className={styles["error"]}>{errors.username.message}</div>
+      )}
       <label htmlFor="password" className={styles["text"]}>
         Password
       </label>
       <input
-        v-model="password"
-        v-bind="passwordAttrs"
+        {...register("password")}
         id="password"
         type="password"
         className={styles["input"]}
       />
-      <div className={styles["error"]}>{errors.password}</div>
-      <p v-if="errorMessage" className={styles["error"]}>
-        {errorMessage}
-      </p>
-      <button type="submit" className={styles["btn"]}>
-        Login
-      </button>
+      {errors.password && (
+        <div className={styles["error"]}>{errors.password.message}</div>
+      )}
+      {error !== "" && <p className={styles["error"]}>{error}</p>}
+      <button className={styles["btn"]}>Login</button>
     </form>
   );
 };

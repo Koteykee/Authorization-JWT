@@ -1,12 +1,16 @@
+import type { ReactNode } from "react";
+
 import { Header } from "./header/Header";
 
-export const Layout = () => {
+interface LayoutProps {
+  children: ReactNode;
+}
+
+export const Layout = ({ children }: LayoutProps) => {
   return (
     <>
       <Header />
-      <main className="container">
-        <slot></slot>
-      </main>
+      <main className="container">{children}</main>
     </>
   );
 };

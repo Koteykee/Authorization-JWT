@@ -4,8 +4,11 @@ import { getAuthUser } from "../api/user.api";
 
 export const useUserStore = create(() => ({
   getUserProfile: async () => {
-    const data = await getAuthUser();
-
-    return data;
+    try {
+      const data = await getAuthUser();
+      return data;
+    } catch (error) {
+      console.log(error);
+    }
   },
 }));

@@ -1,6 +1,24 @@
+import { useState, type ReactNode } from "react";
+
 import styles from "./Modal.module.css";
 
-export const Modal = () => {
+interface ModalProps {
+  title: string;
+  children: (props: { close: () => void }) => ReactNode;
+  onClose?: () => void;
+}
+
+export const Modal = ({ title, children, onClose }: ModalProps) => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+
+  const toggleModal = () => {
+    setIsOpen((prev) => {
+      const newState = !prev;
+      if (!newState && onClose) onClose();
+      return newState;
+    });
+  };
+
   return (
     <>
       <button onClick={toggleModal} className={styles["btn"]}>
@@ -11,7 +29,7 @@ export const Modal = () => {
       )}
       {isOpen && (
         <div className={styles["modal-wrapper"]}>
-          <slot close={toggleModal}></slot>
+          {children({ close: toggleModal })}
         </div>
       )}
     </>

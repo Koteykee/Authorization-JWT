@@ -1,50 +1,95 @@
+import { useState } from "react";
+import axios from "axios";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { useAuthStore } from "../../../stores/useAuthStore";
+import {
+  registrationSchema,
+  type RegistrationFormData,
+} from "./registration.schema";
 import styles from "./RegistrationForm.module.css";
 
-export const RegistrationForm = () => {
+interface RegistrationFormProps {
+  onSuccess: () => void;
+}
+
+export const RegistrationForm: React.FC<RegistrationFormProps> = ({
+  onSuccess,
+}) => {
+  const {
+    register: registerUser,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegistrationFormData>({
+    resolver: zodResolver(registrationSchema),
+    mode: "onChange",
+  });
+
+  const { register } = useAuthStore();
+  const [error, setError] = useState<string>("");
+  const [message, setMessage] = useState<string>("");
+
+  const onRegistration = async (data: RegistrationFormData) => {
+    setError("");
+    setMessage("");
+
+    try {
+      const response = await register(data.username, data.password);
+      setMessage(response.message);
+      onSuccess();
+      // toast.success(message);
+    } catch (err: unknown) {
+      if (axios.isAxiosError(err)) {
+        setError(err.response?.data?.error || "Ошибка авторизации");
+      } else {
+        console.log("Неизвестная ошибка:", err);
+        setError("Неизвестная ошибка");
+      }
+    }
+  };
+
   return (
-    <form onSubmit={onRegister}>
+    <form onSubmit={handleSubmit(onRegistration)}>
       <label htmlFor="username" className={styles["text"]}>
         Username
       </label>
       <input
-        v-model="username"
-        v-bind="usernameAttrs"
+        {...registerUser("username")}
         id="username"
         type="text"
         className={styles["input"]}
       />
-      <div className={styles["error"]}>{errors.username}</div>
+      {errors.username && (
+        <div className={styles["error"]}>{errors.username.message}</div>
+      )}
       <label htmlFor="password" className={styles["text"]}>
         Password
       </label>
       <input
-        v-model="password"
-        v-bind="passwordAttrs"
+        {...registerUser("password")}
         id="password"
         type="password"
         className={styles["input"]}
       />
-      <div className={styles["error"]}>{errors.password}</div>
+      {errors.password && (
+        <div className={styles["error"]}>{errors.password.message}</div>
+      )}
       <label htmlFor="confirm-password" className={styles["text"]}>
         Confirm password
       </label>
       <input
-        v-model="confirmPassword"
-        v-bind="confirmPasswordAttrs"
+        {...registerUser("confirmPassword")}
         id="confirm-password"
         type="password"
         className={styles["input"]}
       />
-      <div className={styles["error"]}>{errors.confirmPassword}</div>
-      <p v-if="errorMessage" className={styles["error"]}>
-        {errorMessage}
-      </p>
-      <p v-if="message" className={styles["message"]}>
-        {message}
-      </p>
-      <button type="submit" className={styles["btn"]}>
-        Register
-      </button>
+      {errors.confirmPassword && (
+        <div className={styles["error"]}>{errors.confirmPassword.message}</div>
+      )}
+      {error !== "" && <p className={styles["error"]}>{error}</p>}
+      {message !== "" && <p className={styles["error"]}>{message}</p>}
+      <button className={styles["btn"]}>Register</button>
     </form>
   );
 };

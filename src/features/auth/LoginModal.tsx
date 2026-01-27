@@ -4,9 +4,7 @@ import { LoginForm } from "./loginForm/LoginForm";
 export const LoginModal = () => {
   return (
     <Modal title="Login">
-      <template onDefault="{ close }">
-        <LoginForm onSuccess={close} />
-      </template>
+      {({ close }) => <LoginForm onSuccess={close} />}
     </Modal>
   );
 };
