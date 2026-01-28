@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { useAuthStore } from "../../../stores/useAuthStore";
-import { loginSchema, type LoginFormData } from "./Login.schema";
+import { loginSchema, type LoginFormData } from "./login.schema";
 import styles from "./LoginForm.module.css";
 
 interface LoginFormProps {
@@ -42,7 +42,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onLogin)}>
+    <form onSubmit={handleSubmit(onLogin)} className={styles["form"]}>
       <label htmlFor="username" className={styles["text"]}>
         Username
       </label>

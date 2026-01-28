@@ -50,7 +50,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit(onRegistration)}>
+    <form onSubmit={handleSubmit(onRegistration)} className={styles["form"]}>
       <label htmlFor="username" className={styles["text"]}>
         Username
       </label>

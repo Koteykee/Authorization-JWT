@@ -1,6 +1,11 @@
+import type { User } from "../../../api/user.api";
 import styles from "./UserInfo.module.css";
 
-export const UserInfo = () => {
+interface UserProps {
+  user: User;
+}
+
+export const UserInfo = ({ user }: UserProps) => {
   return (
     <div className={styles["container"]}>
       <div className={styles["wrapper"]}>

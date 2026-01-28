@@ -8,7 +8,7 @@
   color: rgb(207, 207, 207);
 }
 
-#app {
+#root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;

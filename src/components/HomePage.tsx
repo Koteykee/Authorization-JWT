@@ -6,7 +6,7 @@ export const HomePage = () => {
 
   return (
     <Layout>
-      <h1 style={{ margin: "20px" }}>
+      <h1 style={{ margin: "20px", textAlign: "center" }}>
         Hello {userInfo?.username ? userInfo?.username : "Guest!"}
       </h1>
     </Layout>
