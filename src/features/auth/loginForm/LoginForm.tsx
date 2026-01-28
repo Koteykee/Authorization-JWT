@@ -3,6 +3,7 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import toast from "react-hot-toast";
 import { useAuthStore } from "../../../stores/useAuthStore";
 import { loginSchema, type LoginFormData } from "./login.schema";
 import styles from "./LoginForm.module.css";
@@ -30,13 +31,13 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
     try {
       await login(data.username, data.password);
       onSuccess();
-      // toast.success("Добро пожаловать!");
+      toast.success("Добро пожаловать!");
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
-        setError(err.response?.data?.error || "Ошибка авторизации");
+        setError(err.response?.data?.error || "Authorization error");
       } else {
-        console.log("Неизвестная ошибка:", err);
-        setError("Неизвестная ошибка");
+        console.log("Unknown error:", err);
+        setError("Unknown error");
       }
     }
   };

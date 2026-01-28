@@ -3,6 +3,7 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import toast from "react-hot-toast";
 import { useAuthStore } from "../../../stores/useAuthStore";
 import {
   registrationSchema,
@@ -38,13 +39,13 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
       const response = await register(data.username, data.password);
       setMessage(response.message);
       onSuccess();
-      // toast.success(message);
+      toast.success(response.message);
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
-        setError(err.response?.data?.error || "Ошибка авторизации");
+        setError(err.response?.data?.error || "Authorization error");
       } else {
-        console.log("Неизвестная ошибка:", err);
-        setError("Неизвестная ошибка");
+        console.log("Unknown error:", err);
+        setError("Unknown error");
       }
     }
   };

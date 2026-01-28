@@ -19,9 +19,9 @@ export const UserPage = () => {
         }
       } catch (err: unknown) {
         if (axios.isAxiosError(err)) {
-          console.log(err.response?.data?.error || "Ошибка авторизации");
+          console.log(err.response?.data?.error || "Authorization error");
         } else {
-          console.log("Неизвестная ошибка:", err);
+          console.log("Unknown error:", err);
         }
       }
     };

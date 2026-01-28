@@ -27,7 +27,7 @@ const decodeToken = (token: string): DecodedToken | null => {
     const decoded = jwtDecode<DecodedToken>(token);
     return { id: decoded.id, username: decoded.username };
   } catch (err) {
-    console.error("Ошибка при декодировании токена:", err);
+    console.error("Error decoding token:", err);
     return null;
   }
 };
