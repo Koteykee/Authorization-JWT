@@ -11,7 +11,7 @@ While working on this project, I learned and successfully implemented the follow
 ## Installation
 1. Clone the repo
 ```sh
-git clone https://github.com/Koteykee/Authorization-JWT
+git clone https://github.com/Koteykee/Authorization-JWT.git
 ```
 2. Open terminal for backend
 ```sh
